@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PURE ACADEMY | Courses</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/courses.css">
+    <link rel="stylesheet" href="../CSS/site-data.css">
+    <link rel="stylesheet" href="../CSS/account-nav.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../JS/supabase-config.js" defer></script>
+    <script src="../JS/supabase-client.js" defer></script>
+    <script src="../JS/site-data.js" defer></script>
+    <script src="../JS/account-nav.js" defer></script>
+    <script src="../JS/course-catalog.js" defer></script>
+</head>
+
+<body data-cms-page="courses">
+    <header class="header" id="top">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="../index.html" class="nav-brand">
+                <img class="brand-icon" src="../Images/pure-academy-mark.png" alt="" data-cms-key="brand.logo">
+                <span class="brand-name">PURE <span>ACADEMY</span></span>
+            </a>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link"><i class="fa-solid fa-house"></i><span data-cms-key="nav.home">Home</span></a>
+                <a href="Courses.html" class="nav-link active"><i class="fa-solid fa-newspaper"></i><span data-cms-key="nav.courses">Courses</span></a>
+                <a href="Services.html" class="nav-link"><i class="fa-solid fa-layer-group"></i><span data-cms-key="nav.services">Services</span></a>
+                <a href="About.html" class="nav-link"><i class="fa-solid fa-user"></i><span data-cms-key="nav.about">About</span></a>
+                <a href="Contact.html" class="nav-link"><i class="fa-solid fa-paper-plane"></i><span data-cms-key="nav.contact">Contact</span></a>
+            </div>
+            <a href="Login.html" class="nav-cta" data-cms-key="nav.login">Login / Signup</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <div class="page-shell">
+            <div class="page-heading">
+                <p class="eyebrow" data-cms-key="heading.eyebrow">Pure Academy Programs</p>
+                <h1><span class="cms-normal-text" data-cms-key="heading.title_lead">Explore our</span> <span data-cms-key="heading.title_accent">courses.</span></h1>
+                <p data-cms-key="heading.description">Browse the courses and learning programs featured across Pure Academy.</p>
+            </div>
+
+            <div class="card-grid" data-course-list="catalog">
+                <article class="card course-card" id="digital-marketing-spoken">
+                    <img
+                        class="course-card-image"
+                        src="../Images/Courses/course-digital-marketing-spoken.jpg"
+                        alt="Digital marketing and spoken English course"
+                        width="960"
+                        height="540"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    <div class="course-card-content">
+                        <h2>Digital Marketing Mastery + Spoken English</h2>
+                        <p>Learn digital marketing, practical AI tools, and communication skills.</p>
+                        <p class="course-price">৳ 29,000</p>
+                        <a href="Enroll.html?course=digital-marketing-spoken" class="button">Enroll Now</a>
+                    </div>
+                </article>
+
+                <article class="card course-card" id="graphic-design">
+                    <img
+                        class="course-card-image"
+                        src="../Images/Courses/course-graphic-design.jpg"
+                        alt="Graphic design course"
+                        width="960"
+                        height="540"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    <div class="course-card-content">
+                        <h2>All-in-One Graphic Design</h2>
+                        <p>Build your design foundation and create work for real-world projects.</p>
+                        <p class="course-price">৳ 28,500</p>
+                        <a href="Enroll.html?course=graphic-design" class="button">Enroll Now</a>
+                    </div>
+                </article>
+
+                <article class="card course-card" id="web-development">
+                    <img
+                        class="course-card-image"
+                        src="../Images/Courses/course-web-development.jpg"
+                        alt="Web design and development course"
+                        width="960"
+                        height="540"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    <div class="course-card-content">
+                        <h2>Web Design &amp; Development</h2>
+                        <p>Learn to build responsive websites with hands-on industry training.</p>
+                        <p class="course-price">৳ 24,000</p>
+                        <a href="Enroll.html?course=web-development" class="button">Enroll Now</a>
+                    </div>
+                </article>
+
+                <article class="card course-card" id="ai-automation">
+                    <img
+                        class="course-card-image"
+                        src="../Images/Courses/course-ai-automation.jpg"
+                        alt="AI automation engineering with n8n course"
+                        width="960"
+                        height="540"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    <div class="course-card-content">
+                        <h2>AI Automation Engineering with n8n</h2>
+                        <p>Connect tools and automate everyday work with practical workflows.</p>
+                        <p class="course-price">৳ 23,500</p>
+                        <a href="Enroll.html?course=ai-automation" class="button">Enroll Now</a>
+                    </div>
+                </article>
+
+                <article class="card course-card" id="digital-marketing">
+                    <img
+                        class="course-card-image"
+                        src="../Images/Courses/course-digital-marketing.jpg"
+                        alt="AI-powered digital marketing course"
+                        width="960"
+                        height="540"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    <div class="course-card-content">
+                        <h2>AI-Powered Digital Marketing</h2>
+                        <p>Use modern tools and proven strategies to grow your marketing skills.</p>
+                        <p class="course-price">৳ 23,000</p>
+                        <a href="Enroll.html?course=digital-marketing" class="button">Enroll Now</a>
+                    </div>
+                </article>
+
+                <article class="card course-card" id="marketing-spoken-bundle">
+                    <img
+                        class="course-card-image"
+                        src="../Images/Courses/course-digital-marketing-spoken.jpg"
+                        alt="Digital marketing and spoken English bundle"
+                        width="960"
+                        height="540"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    <div class="course-card-content">
+                        <h2>Digital Marketing &amp; Spoken English Combo</h2>
+                        <p>Two practical learning paths, one complete bundle.</p>
+                        <p class="course-price">৳ 29,000</p>
+                        <a href="Enroll.html?course=marketing-spoken-bundle" class="button">Enroll Now</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-shell footer-grid">
+            <div class="footer-brand">
+                <a class="footer-logo" href="../index.html">
+                    <img src="../Images/pure-academy-mark.png" alt="Pure Academy logo" width="56" height="56" data-cms-key="brand.logo">
+                    <span>PURE <strong>ACADEMY</strong></span>
+                </a>
+                <p data-cms-key="footer.description">Practical learning to help you build skills and shape your future with confidence.</p>
+                <div class="footer-social">
+                    <h2 data-cms-key="footer.social_title">Follow Us</h2>
+                    <div class="footer-social-icons">
+                        <a class="footer-social-link footer-social-link--facebook"
+                            href="https://www.facebook.com/pureacademy.xyz" target="_blank"
+                            rel="noopener noreferrer" aria-label="Visit Pure Academy on Facebook">
+                            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                        <a class="footer-social-link footer-social-link--youtube"
+                            href="https://www.youtube.com/@PureAcademy0" target="_blank"
+                            rel="noopener noreferrer" aria-label="Visit Pure Academy on YouTube">
+                            <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                        </a>
+                        <span class="footer-social-link footer-social-link--tiktok footer-social-pending"
+                            role="img" aria-label="TikTok profile link will be added later"
+                            title="TikTok profile link will be added later">
+                            <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h2 data-cms-key="footer.explore_title">Explore</h2>
+                <a href="../index.html" data-cms-key="footer.home">Home</a>
+                <a href="Courses.html" data-cms-key="footer.courses">Courses</a>
+                <a href="Services.html" data-cms-key="footer.services">Services</a>
+                <a href="About.html" data-cms-key="footer.about">About Us</a>
+            </div>
+
+            <div class="footer-column">
+                <h2 data-cms-key="footer.mentors_title">Our Mentors</h2>
+                <a href="Mentor-1.html" data-cms-key="footer.mentor_one">Sree Leyon Ray</a>
+                <a href="Mentor-2.html" data-cms-key="footer.mentor_two">Ahasan Ali</a>
+                <a href="Mentor-3.html" data-cms-key="footer.mentor_three">Rabby Ahmed</a>
+            </div>
+
+            <div class="footer-column footer-contact">
+                <h2 data-cms-key="footer.contact_title">Get in Touch</h2>
+                <a href="Contact.html"><i class="fa-solid fa-paper-plane"></i> <span data-cms-key="footer.contact_label">Contact Us</span></a>
+                <a href="mailto:pureacademy0@gmail.com" data-cms-key="footer.email_href"><i class="fa-solid fa-envelope"></i> <span data-cms-key="footer.email">pureacademy0@gmail.com</span></a>
+                <a href="tel:+8801717988111" data-cms-key="footer.phone_href"><i class="fa-solid fa-phone"></i> Mobile: <span data-cms-key="footer.phone">+8801717988111</span></a>
+                <p><i class="fa-solid fa-location-dot"></i> <span data-cms-key="footer.location">Salbon, Mistrypara, Rangpur</span></p>
+            </div>
+        </div>
+
+        <div class="page-shell footer-bottom">
+            <p data-cms-key="footer.copyright">&copy; 2026 Pure Academy. All rights reserved.</p>
+            <a href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+    </footer>
+</body>
+
+</html>

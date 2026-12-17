@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17181f">
+    <title data-cms-key="page_title">PURE ACADEMY | Student Information</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/student-information.css">
+    <link rel="stylesheet" href="../CSS/site-data.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../JS/supabase-config.js" defer></script>
+    <script src="../JS/supabase-client.js" defer></script>
+    <script src="../JS/site-data.js" defer></script>
+    <script src="../JS/student-information.js" defer></script>
+</head>
+
+<body data-cms-page="student-information">
+    <header class="student-header">
+        <a class="student-brand" href="../index.html">
+            <img src="../Images/pure-academy-mark.png" alt="" data-cms-key="brand.logo">
+            <span>PURE <strong>ACADEMY</strong></span>
+        </a>
+        <div class="student-header-actions">
+            <a class="home-link" href="Student-Dashboard.html">Dashboard</a>
+            <a class="home-link" href="../index.html"><i class="fa-solid fa-arrow-left"></i> <span data-cms-key="nav.home">Home</span></a>
+            <a class="home-link" href="Courses.html" data-cms-key="browse_courses">Browse courses</a>
+            <button class="sign-out-button" id="sign-out-button" type="button" data-cms-key="sign_out" hidden>Sign out</button>
+        </div>
+    </header>
+
+    <main class="student-page">
+        <div class="student-page-heading">
+            <p class="eyebrow" data-cms-key="heading.eyebrow">Student Enrollment</p>
+            <h1><span class="cms-normal-text" data-cms-key="heading.title_lead">Student</span> <span data-cms-key="heading.title_accent">Information</span></h1>
+            <p data-cms-key="heading.description">Complete these details so Pure Academy can contact your family about enrollment.</p>
+        </div>
+
+        <section class="student-card" aria-labelledby="student-form-title">
+            <div class="privacy-notice">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <p data-cms-key="privacy_notice">
+                    Your password is handled by Supabase Authentication and is never copied into this profile.
+                    The student and family details below are saved in this browser and, when you are signed in,
+                    in your private account.
+                </p>
+            </div>
+
+            <p class="student-status" id="student-status" role="status" aria-live="polite">
+                Loading your account...
+            </p>
+
+            <form class="student-form" id="student-information-form">
+                <h2 id="student-form-title" data-cms-key="form.title">Student details</h2>
+                <div class="student-form-grid">
+                    <div class="student-field">
+                        <label for="student-name"><span data-cms-key="form.student_name">Student full name</span> <span aria-hidden="true">*</span></label>
+                        <input id="student-name" name="student_name" type="text" autocomplete="name"
+                            aria-label="Student full name" required>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="student-email" data-cms-key="form.email">Account email</label>
+                        <input id="student-email" name="email" type="email" autocomplete="email"
+                            aria-label="Account email" readonly>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="father-name"><span data-cms-key="form.father_name">Father's name</span> <span aria-hidden="true">*</span></label>
+                        <input id="father-name" name="father_name" type="text" autocomplete="off"
+                            aria-label="Father's name" required>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="mother-name"><span data-cms-key="form.mother_name">Mother's name</span> <span aria-hidden="true">*</span></label>
+                        <input id="mother-name" name="mother_name" type="text" autocomplete="off"
+                            aria-label="Mother's name" required>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="parent-phone"><span data-cms-key="form.parent_phone">Parent / guardian mobile</span> <span aria-hidden="true">*</span></label>
+                        <input id="parent-phone" name="parent_phone" type="tel" autocomplete="tel"
+                            placeholder="+8801XXXXXXXXX" aria-label="Parent or guardian mobile number" required>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="course-interest"><span data-cms-key="form.course_interest">Course of interest</span> <span aria-hidden="true">*</span></label>
+                        <select id="course-interest" name="course_interest" aria-label="Course of interest" required>
+                            <option value="">Choose a course</option>
+                            <option value="Digital Marketing Mastery + Spoken English">Digital Marketing Mastery + Spoken English</option>
+                            <option value="All-in-One Graphic Design">All-in-One Graphic Design</option>
+                            <option value="Web Design &amp; Development">Web Design &amp; Development</option>
+                            <option value="AI Automation Engineering with n8n">AI Automation Engineering with n8n</option>
+                            <option value="AI-Powered Digital Marketing">AI-Powered Digital Marketing</option>
+                            <option value="Digital Marketing &amp; Spoken English Combo">Digital Marketing &amp; Spoken English Combo</option>
+                        </select>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="education-level"><span data-cms-key="form.education_level">Current education level</span> <span class="optional" data-cms-key="form.optional">(optional)</span></label>
+                        <select id="education-level" name="education_level" aria-label="Current education level">
+                            <option value="">Choose if applicable</option>
+                            <option value="Secondary / O-Level">Secondary / O-Level</option>
+                            <option value="Higher Secondary / A-Level">Higher Secondary / A-Level</option>
+                            <option value="Diploma">Diploma</option>
+                            <option value="Undergraduate">Undergraduate</option>
+                            <option value="Graduate">Graduate</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="student-field full-width">
+                        <label for="student-address"><span data-cms-key="form.address">Current address</span> <span aria-hidden="true">*</span></label>
+                        <textarea id="student-address" name="address" autocomplete="street-address"
+                            aria-label="Current address" rows="3" required></textarea>
+                    </div>
+
+                    <div class="student-field full-width consent-field">
+                        <label class="consent-label" for="data-consent">
+                            <input id="data-consent" name="data_consent" type="checkbox" required>
+                            <span data-cms-key="form.consent">I confirm the student and parent/guardian agree to share these details for enrollment-related contact.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="student-form-actions">
+                    <button class="save-button" id="save-student-button" type="submit">
+                        <span data-cms-key="form.save">Save student information</span>
+                    </button>
+                    <button class="delete-copy-button" id="delete-local-copy" type="button">
+                        <span data-cms-key="form.remove_local">Remove saved copy from this browser</span>
+                    </button>
+                </div>
+                <p class="local-copy-note">
+                    <span data-cms-key="form.local_note">Removing this browser copy does not delete the profile saved to your online account.</span>
+                </p>
+            </form>
+
+            <p class="login-return">
+                <span data-cms-key="form.switch_account">Need to switch accounts?</span> <a href="Login.html" data-cms-key="form.login_link">Return to Login / Signup</a>
+            </p>
+        </section>
+    </main>
+</body>
+
+</html>

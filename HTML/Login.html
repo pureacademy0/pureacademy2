@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17181f">
+    <title data-cms-key="page_title">PURE ACADEMY | Login / Signup</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/login.css">
+    <link rel="stylesheet" href="../CSS/site-data.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../JS/supabase-config.js" defer></script>
+    <script src="../JS/supabase-client.js" defer></script>
+    <script src="../JS/site-data.js" defer></script>
+    <script src="../JS/login.js" defer></script>
+</head>
+
+<body data-cms-page="login">
+    <header class="auth-header">
+        <a class="auth-brand" href="../index.html">
+            <img src="../Images/pure-academy-mark.png" alt="" data-cms-key="brand.logo">
+            <span>PURE <strong>ACADEMY</strong></span>
+        </a>
+        <a class="home-link" href="../index.html"><i class="fa-solid fa-arrow-left"></i> <span data-cms-key="back_home">Back to home</span></a>
+    </header>
+
+    <main class="auth-page">
+        <section class="auth-container" id="auth-container" aria-label="Login and signup">
+            <div class="forms-container">
+                <div class="signin-signup">
+                    <form class="auth-form sign-in-form" id="sign-in-form" aria-labelledby="login-title">
+                        <h1 class="title" id="login-title" data-cms-key="signin.title">Welcome back</h1>
+                        <p class="form-intro" data-cms-key="signin.intro">Sign in to continue learning with Pure Academy.</p>
+                        <label class="input-field" for="login-email">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <input id="login-email" name="email" type="email" autocomplete="email"
+                                aria-label="Email address"
+                                placeholder="Email address" required>
+                        </label>
+                        <label class="input-field" for="login-password">
+                            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                            <input id="login-password" name="password" type="password" autocomplete="current-password"
+                                aria-label="Password"
+                                placeholder="Password" required>
+                        </label>
+                        <button class="auth-submit" type="submit" data-cms-key="signin.submit">Login</button>
+                        <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <form class="auth-form sign-up-form" id="sign-up-form" aria-labelledby="signup-title" inert
+                        aria-hidden="true">
+                        <h1 class="title" id="signup-title" data-cms-key="signup.title">Create your account</h1>
+                        <p class="form-intro" data-cms-key="signup.intro">Sign up and start building new skills.</p>
+                        <label class="input-field" for="signup-name">
+                            <i class="fa-solid fa-user" aria-hidden="true"></i>
+                            <input id="signup-name" name="name" type="text" autocomplete="name"
+                                aria-label="Your name"
+                                placeholder="Your name" required>
+                        </label>
+                        <label class="input-field" for="signup-email">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <input id="signup-email" name="email" type="email" autocomplete="email"
+                                aria-label="Email address"
+                                placeholder="Email address" required>
+                        </label>
+                        <label class="input-field" for="signup-password">
+                            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                            <input id="signup-password" name="password" type="password" autocomplete="new-password"
+                                aria-label="Password" minlength="8"
+                                placeholder="Password (at least 8 characters)" required>
+                        </label>
+                        <button class="auth-submit" type="submit" data-cms-key="signup.submit">Sign up</button>
+                        <p class="form-status" id="signup-status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="panels-container">
+                <section class="panel left-panel" aria-label="Create an account">
+                    <div class="panel-content">
+                        <p class="eyebrow" data-cms-key="signup.panel_eyebrow">Your next chapter starts here</p>
+                        <h2 data-cms-key="signup.panel_title">New to Pure Academy?</h2>
+                        <p data-cms-key="signup.panel_description">Create an account and take the next step in your learning journey.</p>
+                        <button class="panel-button" id="sign-up-btn" type="button" data-cms-key="signup.panel_button">Sign up</button>
+                    </div>
+                    <img src="../Images/Login/log.svg" class="panel-image" alt="" data-cms-key="login.image.signup">
+                </section>
+
+                <section class="panel right-panel" aria-label="Sign in to your account" inert aria-hidden="true">
+                    <div class="panel-content">
+                        <p class="eyebrow" data-cms-key="signin.panel_eyebrow">Good to have you back</p>
+                        <h2 data-cms-key="signin.panel_title">Already a member?</h2>
+                        <p data-cms-key="signin.panel_description">Sign in to pick up where you left off.</p>
+                        <button class="panel-button" id="sign-in-btn" type="button" data-cms-key="signin.panel_button">Sign in</button>
+                    </div>
+                    <img src="../Images/Login/register.svg" class="panel-image" alt="" data-cms-key="login.image.signin">
+                </section>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

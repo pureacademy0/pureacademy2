@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17181f">
+    <title>PURE ACADEMY | Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../JS/supabase-config.js" defer></script>
+    <script src="../JS/supabase-client.js" defer></script>
+    <script src="../JS/admin.js" defer></script>
+</head>
+
+<body>
+    <header class="admin-header">
+        <a class="brand" href="../index.html">PURE <strong>ACADEMY</strong><span>ADMIN</span></a>
+        <div class="header-actions">
+            <a href="../index.html">View website</a>
+            <button type="button" id="sign-out-button" hidden>Sign out</button>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="page-heading">
+            <p class="eyebrow">Academy management</p>
+            <h1>Admin panel</h1>
+            <p>Manage your courses, lessons, payments and website from one place.</p>
+        </div>
+
+        <p class="notice" id="admin-status" role="status" aria-live="polite">Checking your admin access...</p>
+        <section class="login-card" id="admin-login" hidden>
+            <h2>Admin sign-in required</h2>
+            <p>Sign in with the account authorized in the Supabase admin setup.</p>
+            <a class="button" href="Login.html?next=Admin.html">Go to login</a>
+        </section>
+
+        <div id="admin-app" hidden>
+            <nav class="admin-nav" aria-label="Admin sections">
+                <a href="#overview">Overview</a>
+                <a href="#courses">Courses</a>
+                <a href="#lessons">Lessons &amp; videos</a>
+                <a href="#payments">Payments</a>
+                <a href="#payment-methods">Payment numbers</a>
+                <a href="#students">Students</a>
+                <a href="#messages">Messages</a>
+                <a href="#website-content">Website content</a>
+            </nav>
+
+            <section class="admin-section" id="overview">
+                <div class="section-heading">
+                    <div><p class="eyebrow">At a glance</p><h2>Overview</h2></div>
+                    <button class="button secondary" type="button" id="refresh-button">Refresh data</button>
+                </div>
+                <div class="stats-grid" id="overview-stats"></div>
+            </section>
+
+            <section class="admin-section" id="courses">
+                <div class="section-heading"><div><p class="eyebrow">Catalog</p><h2>Courses &amp; prices</h2></div></div>
+                <form class="editor-form" id="course-form">
+                    <h3 id="course-form-title">Add a course</h3>
+                    <input type="hidden" name="original_id">
+                    <div class="form-grid">
+                        <label>Course ID / URL slug <input name="id" required pattern="[a-z0-9][a-z0-9-]{0,79}"
+                                maxlength="80" placeholder="web-design-course"></label>
+                        <label>Course name <input name="title" required maxlength="160"></label>
+                        <label>Price (BDT) <input name="price_bdt" type="number" min="0" step="1" required></label>
+                        <label>Sort order <input name="sort_order" type="number" step="1" value="0" required></label>
+                        <label class="wide">Description <textarea name="description" rows="3"></textarea></label>
+                        <label class="wide">Course image URL or path <input name="image_path" type="text"
+                                placeholder="/Images/Courses/example.jpg"></label>
+                        <label class="check-field"><input name="active" type="checkbox" checked> Visible for enrollment</label>
+                    </div>
+                    <div class="form-actions">
+                        <button class="button" type="submit">Save course</button>
+                        <button class="button secondary" type="button" id="cancel-course-edit" hidden>Cancel edit</button>
+                    </div>
+                    <p class="form-status" id="course-status" role="status"></p>
+                </form>
+                <div class="table-wrap"><table><thead><tr><th>Course</th><th>Price</th><th>Lessons</th><th>Enrollment</th><th></th></tr></thead>
+                    <tbody id="courses-table"></tbody></table></div>
+            </section>
+
+            <section class="admin-section" id="lessons">
+                <div class="section-heading"><div><p class="eyebrow">Course material</p><h2>Lessons &amp; videos</h2></div></div>
+                <form class="editor-form" id="lesson-form">
+                    <h3 id="lesson-form-title">Add a lesson</h3>
+                    <p class="field-help">Add 15 lessons/videos for each course. Set each lesson's subject and order; only published lessons are visible to approved students.</p>
+                    <input type="hidden" name="lesson_id">
+                    <div class="form-grid">
+                        <label>Course <select name="course_id" required></select></label>
+                        <label>Subject <input name="subject" required maxlength="100" value="General"></label>
+                        <label>Lesson title <input name="title" required maxlength="180"></label>
+                        <label>Lesson order <input name="lesson_order" type="number" min="0" step="1" value="1" required></label>
+                        <label class="wide">Lesson description <textarea name="body" rows="3"></textarea></label>
+                        <label class="wide">Video upload (MP4, WebM or OGG, max 50 MB)
+                            <input name="video" type="file" accept=".mp4,.webm,.ogg,video/mp4,video/webm,video/ogg">
+                        </label>
+                        <label class="check-field"><input name="published" type="checkbox"> Publish for approved students</label>
+                    </div>
+                    <p class="field-help" id="current-video" hidden></p>
+                    <div class="form-actions">
+                        <button class="button" type="submit">Save lesson</button>
+                        <button class="button secondary" type="button" id="cancel-lesson-edit" hidden>Cancel edit</button>
+                    </div>
+                    <p class="form-status" id="lesson-status" role="status"></p>
+                </form>
+                <div class="table-wrap"><table><thead><tr><th>Course</th><th>Subject</th><th>Lesson</th><th>Video</th><th>Published</th><th></th></tr></thead>
+                    <tbody id="lessons-table"></tbody></table></div>
+            </section>
+
+            <section class="admin-section" id="payments">
+                <div class="section-heading"><div><p class="eyebrow">Manual review</p><h2>Payment approvals</h2></div></div>
+                <div class="table-wrap"><table><thead><tr><th>Student</th><th>Course</th><th>Payment reference</th><th>Status / note</th><th>Review</th></tr></thead>
+                    <tbody id="payments-table"></tbody></table></div>
+            </section>
+
+            <section class="admin-section" id="payment-methods">
+                <div class="section-heading"><div><p class="eyebrow">Payment setup</p><h2>Payment numbers</h2></div></div>
+                <div class="table-wrap"><table><thead><tr><th>Provider</th><th>Receiver number</th><th>Account type</th><th>Enabled</th><th></th></tr></thead>
+                    <tbody id="payment-methods-table"></tbody></table></div>
+            </section>
+
+            <section class="admin-section" id="students">
+                <div class="section-heading"><div><p class="eyebrow">Enrolled learners</p><h2>Student profiles</h2></div></div>
+                <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Parent contact</th><th>Course interest</th><th>Joined</th><th>Full details</th></tr></thead>
+                    <tbody id="students-table"></tbody></table></div>
+            </section>
+
+            <section class="admin-section" id="messages">
+                <div class="section-heading"><div><p class="eyebrow">Website enquiries</p><h2>Contact messages</h2></div></div>
+                <div class="table-wrap"><table><thead><tr><th>Received</th><th>Contact</th><th>Message</th><th>Status</th></tr></thead>
+                    <tbody id="messages-table"></tbody></table></div>
+            </section>
+
+            <section class="admin-section" id="website-content">
+                <div class="section-heading"><div><p class="eyebrow">CMS</p><h2>Website content</h2></div></div>
+                <p class="field-help">Edit existing text, image URLs and links used by the website.</p>
+                <div class="content-list" id="content-list"></div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

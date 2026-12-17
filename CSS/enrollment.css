@@ -1,0 +1,68 @@
+.login-required {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.login-required[hidden],
+#enrollment-panel[hidden] {
+    display: none;
+}
+
+.login-required .save-button {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.payment-instructions {
+    margin-bottom: 24px;
+    display: block;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.enrollment-history {
+    margin-top: 34px;
+}
+
+.enrollment-history h2 {
+    margin-bottom: 14px;
+    font-size: 1.2rem;
+}
+
+.enrollment-history ul {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+}
+
+.enrollment-history li {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.enrollment-history li strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text);
+}
+
+.enrollment-history li p {
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.enrollment-history li a {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--orange-light);
+    font-weight: 700;
+    text-decoration: none;
+}

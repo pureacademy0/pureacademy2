@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17181f">
+    <title data-cms-key="page_title">PURE ACADEMY | Course Lessons</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/student-information.css">
+    <link rel="stylesheet" href="../CSS/lessons.css">
+    <link rel="stylesheet" href="../CSS/site-data.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../JS/supabase-config.js" defer></script>
+    <script src="../JS/supabase-client.js" defer></script>
+    <script src="../JS/site-data.js" defer></script>
+    <script src="../JS/lessons.js" defer></script>
+</head>
+
+<body data-cms-page="lessons">
+    <header class="lesson-header">
+        <a class="lesson-brand" href="../index.html">
+            <img src="../Images/pure-academy-mark.png" alt="" data-cms-key="brand.logo">
+            <span>PURE <strong>ACADEMY</strong></span>
+        </a>
+        <a class="lesson-back" href="Student-Dashboard.html">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span>Back to My Courses</span>
+        </a>
+    </header>
+
+    <main class="lesson-page">
+        <div class="lesson-heading">
+            <p class="lesson-kicker" id="lesson-kicker">PURE ACADEMY COURSE</p>
+            <h1 id="lessons-title" data-cms-key="heading.title">Course Lessons</h1>
+            <p class="lesson-progress" id="lesson-progress">Loading course lessons...</p>
+        </div>
+
+        <p class="student-status" id="lessons-status" role="status" aria-live="polite">
+            Checking your enrollment...
+        </p>
+
+        <section class="lesson-layout" aria-label="Course player">
+            <div class="lesson-main">
+                <div class="lesson-player" id="lesson-player">
+                    <div class="lesson-loading">
+                        <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+                        <span>Loading lesson...</span>
+                    </div>
+                </div>
+                <div class="lesson-details">
+                    <p class="lesson-number" id="lesson-number">LESSON</p>
+                    <h2 id="lesson-current-title">Course lesson</h2>
+                    <p class="lesson-body" id="lesson-body">Your approved lesson content will appear here.</p>
+                </div>
+                <nav class="lesson-navigation" aria-label="Lesson navigation">
+                    <button class="lesson-nav-button" id="lesson-prev" type="button">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <span>Previous</span>
+                    </button>
+                    <button class="lesson-nav-button lesson-nav-button--next" id="lesson-next" type="button">
+                        <span>Next</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </nav>
+            </div>
+
+            <aside class="lesson-sidebar" aria-label="Course lessons">
+                <div class="lesson-sidebar-heading">
+                    <h2>Course Lessons</h2>
+                    <span id="lesson-count">0 lessons</span>
+                </div>
+                <div class="lesson-list" id="lesson-list"></div>
+            </aside>
+        </section>
+    </main>
+</body>
+
+</html>

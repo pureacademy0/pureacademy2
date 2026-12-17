@@ -1,0 +1,18 @@
+.cms-normal-text {
+    color: inherit !important;
+}
+
+.site-data-notice {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 3000;
+    width: min(460px, calc(100% - 36px));
+    padding: 14px 16px;
+    border: 1px solid #ff6b35;
+    border-radius: 12px;
+    background: #291b19;
+    color: #fff;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+    font: 600 0.84rem/1.5 "Plus Jakarta Sans", sans-serif;
+}

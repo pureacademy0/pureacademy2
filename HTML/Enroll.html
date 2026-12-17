@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17181f">
+    <title data-cms-key="page_title">PURE ACADEMY | Enroll</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/student-information.css">
+    <link rel="stylesheet" href="../CSS/enrollment.css">
+    <link rel="stylesheet" href="../CSS/site-data.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../JS/supabase-config.js" defer></script>
+    <script src="../JS/supabase-client.js" defer></script>
+    <script src="../JS/site-data.js" defer></script>
+    <script src="../JS/enrollment.js" defer></script>
+</head>
+
+<body data-cms-page="enroll">
+    <header class="student-header">
+        <a class="student-brand" href="../index.html">
+            <img src="../Images/pure-academy-mark.png" alt="" data-cms-key="brand.logo">
+            <span>PURE <strong>ACADEMY</strong></span>
+        </a>
+        <div class="student-header-actions">
+            <a class="home-link" href="Student-Dashboard.html">Dashboard</a>
+            <a class="home-link" href="Courses.html"><i class="fa-solid fa-arrow-left"></i> <span data-cms-key="nav.courses">Courses</span></a>
+            <a class="home-link" href="Student-Information.html" data-cms-key="student_information_nav">Student information</a>
+        </div>
+    </header>
+
+    <main class="student-page">
+        <div class="student-page-heading">
+            <p class="eyebrow" data-cms-key="heading.eyebrow">Course Enrollment</p>
+            <h1><span class="cms-normal-text" data-cms-key="heading.title_lead">Submit payment</span> <span data-cms-key="heading.title_accent">reference</span></h1>
+            <p data-cms-key="heading.description">Send the course fee using a listed mobile wallet, then submit the transaction ID and sender number for manual review.</p>
+        </div>
+
+        <section class="student-card" aria-labelledby="enrollment-title">
+            <p class="student-status" id="enrollment-status" role="status" aria-live="polite">
+                Checking your account...
+            </p>
+
+            <div class="login-required" id="login-required" hidden>
+                <p data-cms-key="login_required">Sign in and complete your student information before enrollment.</p>
+                <a class="save-button" href="Login.html" data-cms-key="login_link">Login / Signup</a>
+                <a class="login-return" href="Student-Information.html" data-cms-key="student_information_link">Open student information</a>
+            </div>
+
+            <div id="enrollment-panel" hidden>
+                <div class="privacy-notice payment-instructions" id="payment-instructions" aria-live="polite">
+                    Choose a course and an available payment method to see payment instructions.
+                </div>
+
+                <form class="student-form" id="enrollment-form">
+                    <h2 id="enrollment-title" data-cms-key="form.title">Payment details</h2>
+                    <div class="student-form-grid">
+                        <div class="student-field">
+                            <label for="enrollment-course"><span data-cms-key="form.course">Course</span> <span aria-hidden="true">*</span></label>
+                            <select id="enrollment-course" name="course_id" required>
+                                <option value="">Choose a course</option>
+                            </select>
+                        </div>
+                        <div class="student-field">
+                            <label for="payment-method"><span data-cms-key="form.payment_method">Payment method</span> <span aria-hidden="true">*</span></label>
+                            <select id="payment-method" name="payment_method" required>
+                                <option value="">Choose a wallet</option>
+                            </select>
+                        </div>
+                        <div class="student-field">
+                            <label for="transaction-id"><span data-cms-key="form.transaction_id">Transaction ID</span> <span aria-hidden="true">*</span></label>
+                            <input id="transaction-id" name="transaction_id" type="text" minlength="4" maxlength="100"
+                                autocomplete="off" required>
+                        </div>
+                        <div class="student-field">
+                            <label for="sender-phone"><span data-cms-key="form.sender_phone">Sender mobile number</span> <span aria-hidden="true">*</span></label>
+                            <input id="sender-phone" name="sender_phone" type="tel" minlength="5" maxlength="32" autocomplete="tel"
+                                placeholder="+8801XXXXXXXXX" required>
+                        </div>
+                    </div>
+                    <div class="student-form-actions">
+                        <button class="save-button" type="submit" data-cms-key="form.submit">Submit for review</button>
+                    </div>
+                </form>
+
+                <section class="enrollment-history" aria-labelledby="history-title">
+                    <h2 id="history-title" data-cms-key="history.title">Your payment submissions</h2>
+                    <ul id="existing-enrollments"></ul>
+                </section>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
